@@ -41,7 +41,7 @@ Android TV 9+ device.
 
 | | |
 |---|---|
-| Model | Philips 58PUS7304/12 |
+| Model | Philips Android TV |
 | OS | Android TV 12 (build `STT2.230526.001`) |
 | SoC / RAM | MediaTek MT5887 (armv7), 2 GB |
 | UI | 1920x1080 @ 320 dpi (960x540 dp) |
@@ -77,7 +77,7 @@ sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
 
 ```bash
 adb connect <tv-ip>:5555        # accept the prompt on the TV ("always allow")
-export TV_ADDR=<tv-ip>:5555     # scripts default to 192.168.0.240:5555
+export TV_ADDR=<tv-ip>:5555     # or add tv.addr=<tv-ip>:5555 to local.properties (git-ignored)
 ```
 
 ### 3. Signing key
@@ -256,7 +256,7 @@ Versions live in `gradle/libs.versions.toml`; the Gradle wrapper in
 
 | Symptom | Fix |
 |---|---|
-| `TV ... is not reachable over ADB` | TV on and on the same network? `adb connect <ip>:5555`, accept the prompt on the TV. After a TV IP change, set `TV_ADDR`. |
+| `TV ... is not reachable over ADB` | TV on and on the same network? `adb connect <ip>:5555`, accept the prompt on the TV. After a TV IP change, update `TV_ADDR` or `tv.addr`. |
 | `unauthorized` in `adb devices` | Accept the RSA prompt on the TV; if it does not show, toggle USB debugging off and on. |
 | Home opens the Google launcher again | A firmware update may have re-enabled it: `scripts/set-home.sh`. |
 | Blank home screen or the launcher crash-loops | `scripts/rollback.sh` (or the no-computer path above), then `adb logcat -b crash`. |
