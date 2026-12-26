@@ -11,7 +11,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # The TV's address: TV_ADDR, or `tv.addr=<tv-ip>:5555` in local.properties (git-ignored).
 TV_ADDR="${TV_ADDR:-}"
 if [[ -z "$TV_ADDR" ]] && [[ -f "$ROOT_DIR/local.properties" ]]; then
-    TV_ADDR="$(sed -n 's/^tv\.addr=//p' "$ROOT_DIR/local.properties" | tail -1 | tr -d '[:space:]')"
+    TV_ADDR="$(sed -n 's/^[[:space:]]*tv\.addr[[:space:]]*=//p' "$ROOT_DIR/local.properties" | tail -1 | tr -d '[:space:]')"
 fi
 
 if [[ -z "${JAVA_HOME:-}" ]] && [[ -x /usr/libexec/java_home ]]; then
